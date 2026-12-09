@@ -19,10 +19,10 @@
   <!-- Google Sans Flex Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,400..800,0..100&display=swap" rel="stylesheet">
   
   <!-- Material Symbols Outline -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0" />
   <!-- Apple iOS PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -115,7 +115,7 @@
       sfOn = glass && sfAvailable();
       root.classList.toggle('sf-on', sfOn);
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', dark ? '#020617' : (glass ? '#e9eef7' : '#0f172a'));
+      if (meta) meta.setAttribute('content', glass ? (dark ? '#020617' : '#e9eef7') : (dark ? '#131b1a' : '#e7f0ed'));
       swapIcons();
       updatePickers();
     }
@@ -750,6 +750,281 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       html.ui-glass :is(.expressive-btn, .day-tab, .ap-opt, .ap-row, .subject-card):active { transform: none !important; }
       .glass-glow { display: none; }
     }
+    /* =====================================================================
+       Material 3 Expressive (chỉ áp dụng khi UI = Material You, không đụng Liquid Glass / bản in)
+       Màu: sinh bằng material-color-utilities (spec 2025, seed #0F766E); màu môn học đã harmonize theo seed.
+       ===================================================================== */
+    .m3-loading { display: none; }
+    @media screen {
+      html.ui-material:root {
+        --md-sys-color-primary: #1d6a63;
+        --md-sys-color-on-primary: #e2fffa;
+        --md-sys-color-primary-container: #a8f0e7;
+        --md-sys-color-on-primary-container: #045c56;
+        --md-sys-color-secondary: #4a6460;
+        --md-sys-color-on-secondary: #e2fffa;
+        --md-sys-color-secondary-container: #cce8e4;
+        --md-sys-color-on-secondary-container: #3d5653;
+        --md-sys-color-tertiary: #356579;
+        --md-sys-color-on-tertiary: #f3faff;
+        --md-sys-color-tertiary-container: #b7e7ff;
+        --md-sys-color-on-tertiary-container: #245669;
+        --md-sys-color-error: #a83836;
+        --md-sys-color-on-error: #fff7f6;
+        --md-sys-color-error-container: #fa746f;
+        --md-sys-color-on-error-container: #6e0a12;
+        --md-sys-color-surface: #f6faf8;
+        --md-sys-color-on-surface: #2a3433;
+        --md-sys-color-surface-variant: #d9e5e2;
+        --md-sys-color-on-surface-variant: #56615f;
+        --md-sys-color-surface-container-lowest: #ffffff;
+        --md-sys-color-surface-container-low: #eef5f3;
+        --md-sys-color-surface-container: #e7f0ed;
+        --md-sys-color-surface-container-high: #e1eae8;
+        --md-sys-color-surface-container-highest: #d9e5e2;
+        --md-sys-color-outline: #727d7b;
+        --md-sys-color-outline-variant: #a9b4b2;
+        --md-sys-color-inverse-surface: #0a0f0e;
+        --md-sys-color-inverse-on-surface: #999e9c;
+        --md-sys-color-inverse-primary: #b6fef5;
+      }
+      html.ui-material:root [data-tone="sky"] { --tone-bg: #c0e8ff; --tone-fg: #002330; --tone-ac: #005c7a; }
+      html.ui-material:root [data-tone="rose"] { --tone-bg: #ffdad3; --tone-fg: #460500; --tone-ac: #8f3929; }
+      html.ui-material:root [data-tone="indigo"] { --tone-bg: #dbe1ff; --tone-fg: #001b53; --tone-ac: #33519f; }
+      html.ui-material:root [data-tone="teal"] { --tone-bg: #88f5e8; --tone-fg: #002521; --tone-ac: #006058; }
+      html.ui-material:root [data-tone="cyan"] { --tone-bg: #95f1ff; --tone-fg: #002428; --tone-ac: #005e68; }
+      html.ui-material:root [data-tone="emerald"] { --tone-bg: #85f7d8; --tone-fg: #00251d; --tone-ac: #00604f; }
+      html.ui-material:root [data-tone="orange"] { --tone-bg: #ffdcc5; --tone-fg: #361700; --tone-ac: #864300; }
+      html.ui-material:root [data-tone="purple"] { --tone-bg: #e7deff; --tone-fg: #220763; --tone-ac: #59479b; }
+      html.ui-material:root [data-tone="lime"] { --tone-bg: #a8f5a6; --tone-fg: #002607; --tone-ac: #176224; }
+      html.ui-material:root [data-tone="stone"] { --tone-bg: #eae1db; --tone-fg: #231f1b; --tone-ac: #59544f; }
+      html.ui-material:root [data-tone="amber"] { --tone-bg: #ffddb5; --tone-fg: #2f1b00; --tone-ac: #764c00; }
+      html.ui-material:root [data-tone="slate"] { --tone-bg: #dbe4ed; --tone-fg: #182127; --tone-ac: #4d565d; }
+      html.ui-material.dark {
+        --md-sys-color-primary: #9cd1c9;
+        --md-sys-color-on-primary: #0f4843;
+        --md-sys-color-primary-container: #265b55;
+        --md-sys-color-on-primary-container: #b8eee6;
+        --md-sys-color-secondary: #b1ccc8;
+        --md-sys-color-on-secondary: #2c4542;
+        --md-sys-color-secondary-container: #27403d;
+        --md-sys-color-on-secondary-container: #a9c5c0;
+        --md-sys-color-tertiary: #d9f2ff;
+        --md-sys-color-on-tertiary: #2e5e72;
+        --md-sys-color-tertiary-container: #b7e7ff;
+        --md-sys-color-on-tertiary-container: #245669;
+        --md-sys-color-error: #fa746f;
+        --md-sys-color-on-error: #490006;
+        --md-sys-color-error-container: #871f21;
+        --md-sys-color-on-error-container: #ff9993;
+        --md-sys-color-surface: #0a0f0e;
+        --md-sys-color-on-surface: #dce8e5;
+        --md-sys-color-surface-variant: #1d2826;
+        --md-sys-color-on-surface-variant: #a2adab;
+        --md-sys-color-surface-container-lowest: #000000;
+        --md-sys-color-surface-container-low: #0e1514;
+        --md-sys-color-surface-container: #131b1a;
+        --md-sys-color-surface-container-high: #192120;
+        --md-sys-color-surface-container-highest: #1d2826;
+        --md-sys-color-outline: #6d7876;
+        --md-sys-color-outline-variant: #3f4a48;
+        --md-sys-color-inverse-surface: #f6faf8;
+        --md-sys-color-inverse-on-surface: #515655;
+        --md-sys-color-inverse-primary: #346762;
+      }
+      html.ui-material.dark:root [data-tone="sky"] { --tone-bg: #004d66; --tone-fg: #ceedff; --tone-ac: #72d2ff; }
+      html.ui-material.dark:root [data-tone="rose"] { --tone-bg: #7d2c1c; --tone-fg: #ffe2dc; --tone-ac: #ffb4a5; }
+      html.ui-material.dark:root [data-tone="indigo"] { --tone-bg: #224290; --tone-fg: #e3e7ff; --tone-ac: #b4c5ff; }
+      html.ui-material.dark:root [data-tone="teal"] { --tone-bg: #00504a; --tone-fg: #8efbed; --tone-ac: #6bd8cc; }
+      html.ui-material.dark:root [data-tone="cyan"] { --tone-bg: #004f57; --tone-fg: #aef4ff; --tone-ac: #69d6e6; }
+      html.ui-material.dark:root [data-tone="emerald"] { --tone-bg: #005142; --tone-fg: #8bfdde; --tone-ac: #68dabd; }
+      html.ui-material.dark:root [data-tone="orange"] { --tone-bg: #713700; --tone-fg: #ffe3d2; --tone-ac: #ffb784; }
+      html.ui-material.dark:root [data-tone="purple"] { --tone-bg: #4a388c; --tone-fg: #ece4ff; --tone-ac: #ccbeff; }
+      html.ui-material.dark:root [data-tone="lime"] { --tone-bg: #005318; --tone-fg: #adfbab; --tone-ac: #8dd88c; }
+      html.ui-material.dark:root [data-tone="stone"] { --tone-bg: #4b4641; --tone-fg: #efe7e0; --tone-ac: #cdc5bf; }
+      html.ui-material.dark:root [data-tone="amber"] { --tone-bg: #633f00; --tone-fg: #ffe4c5; --tone-ac: #ffb955; }
+      html.ui-material.dark:root [data-tone="slate"] { --tone-bg: #3f484f; --tone-fg: #e0e9f2; --tone-ac: #bec8d0; }
+
+      html.ui-material:root {
+        /* Motion scheme "expressive": spatial = có nảy, effects = không nảy */
+        --m3-spatial-fast: 350ms cubic-bezier(.42, 1.67, .21, .90);
+        --m3-spatial: 500ms cubic-bezier(.38, 1.21, .22, 1);
+        --m3-effects-fast: 150ms cubic-bezier(.31, .94, .34, 1);
+        --m3-effects: 200ms cubic-bezier(.34, .80, .34, 1);
+        --m3-shape-sm: 8px; --m3-shape-md: 12px; --m3-shape-lg: 16px;
+        --m3-shape-lg-inc: 20px; --m3-shape-xl: 28px; --m3-shape-xl-inc: 32px;
+        --md-ref-typeface-brand: 'Google Sans Flex';
+        --md-ref-typeface-plain: 'Google Sans Flex';
+      }
+      html.ui-material:root body { background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface); font-optical-sizing: auto; }
+
+      html.ui-material:root { --m3-card: var(--md-sys-color-surface-container-lowest); }
+      html.ui-material.dark { --m3-card: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, var(--md-sys-color-surface-container-high)); --md-sys-color-tertiary-container: #1f4d60; --md-sys-color-on-tertiary-container: #c4ebff; }
+      html.ui-material:root #week-dialog-list button { padding-inline: 6px; line-height: 1.2; }
+
+      /* ---- Surface: phân tầng bằng tone, bỏ viền và bóng ---- */
+      html.ui-material:root header,
+      html.ui-material:root main { background: var(--md-sys-color-surface); border: 0; box-shadow: none; border-radius: var(--m3-shape-xl); }
+
+      /* ---- Typography emphasized ---- */
+      html.ui-material:root h1, html.ui-material:root h2, html.ui-material:root h3 {
+        font-weight: 750; letter-spacing: 0; color: var(--md-sys-color-on-surface);
+        font-variation-settings: 'ROND' 100;
+      }
+      html.ui-material:root :is(header, footer) :is(.text-slate-400, .text-slate-500),
+      html.ui-material:root :is(#mobile-timeline, #no-data-msg, #subject-dialog) :is(.text-slate-400, .text-slate-500, .text-slate-600, .text-slate-700) { color: var(--md-sys-color-on-surface-variant); }
+      html.ui-material:root footer :is(div, span) { color: var(--md-sys-color-on-surface-variant); }
+
+      /* ---- Badge lớp: shape "cookie" của M3 Expressive ---- */
+      html.ui-material:root header .w-10.h-10.bg-teal-100 {
+        background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);
+        border-radius: 0; box-shadow: none; clip-path: polygon(50.0% 0.0%, 56.3% 2.3%, 61.6% 6.7%, 66.9% 9.1%, 73.5% 9.3%, 80.3% 10.5%, 84.7% 15.3%, 86.4% 22.1%, 88.1% 28.0%, 92.4% 32.5%, 97.4% 37.3%, 99.3% 43.5%, 97.0% 50.0%, 93.8% 55.8%, 93.3% 61.6%, 94.5% 68.4%, 93.3% 75.0%, 88.2% 79.3%, 81.7% 81.7%, 76.9% 85.1%, 73.5% 90.7%, 69.0% 96.0%, 62.7% 97.4%, 56.0% 95.5%, 50.0% 94.0%, 44.0% 95.5%, 37.3% 97.4%, 31.0% 96.0%, 26.5% 90.7%, 23.1% 85.1%, 18.3% 81.7%, 11.8% 79.3%, 6.7% 75.0%, 5.5% 68.4%, 6.7% 61.6%, 6.2% 55.8%, 3.0% 50.0%, 0.7% 43.5%, 2.6% 37.3%, 7.6% 32.5%, 11.9% 28.0%, 13.6% 22.1%, 15.3% 15.3%, 19.7% 10.5%, 26.5% 9.3%, 33.1% 9.1%, 38.4% 6.7%, 43.7% 2.3%);
+      }
+      html.ui-material:root h1 > span.rounded-full { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border: 0; }
+
+      /* ---- Button: pill, nhấn thì shape morph (spring) ---- */
+      html.ui-material:root .expressive-btn {
+        border-radius: 24px; border: 0;
+        transition: border-radius var(--m3-spatial-fast), background-color var(--m3-effects), color var(--m3-effects), filter var(--m3-effects-fast), opacity var(--m3-effects);
+      }
+      html.ui-material:root .expressive-btn:hover:not(:disabled) { filter: brightness(.96); }
+      html.ui-material:root .expressive-btn:active:not(:disabled) { border-radius: var(--m3-shape-md); transform: none; }
+      html.ui-material:root :is(button, [onclick]):focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
+
+      /* Filled */
+      html.ui-material:root :is(#print-btn, #print-btn-mobile, #dialog-btn-close-bottom, #mobile-location-panel .bg-teal-700, #pc-bubble-location-prompt .bg-teal-700) {
+        background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); box-shadow: none;
+      }
+      html.ui-material:root #mobile-location-panel .bg-teal-700 span { color: inherit; }
+      /* Tonal */
+      html.ui-material:root :is(#week-select-pc-btn, #week-select-mobile-btn, #pc-more-btn, #more-menu-btn, #pc-weather-widget, #mobile-location-panel .bg-slate-800, #pc-bubble-location-prompt .bg-slate-800) {
+        background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border: 0;
+      }
+      html.ui-material:root :is(#week-select-pc-btn, #week-select-mobile-btn, #pc-weather-widget) span { color: inherit; }
+      html.ui-material:root :is(#print-btn, #week-select-pc-btn, #pc-weather-widget, #pc-more-btn, #more-menu-btn) { height: 40px; min-height: 40px; }
+      html.ui-material:root #pc-weather-widget { border-radius: 9999px; }
+
+      /* ---- Live status ---- */
+      html.ui-material:root :is(header .md\:flex > .bg-slate-900, #mobile-view > .bg-slate-900) {
+        background: var(--md-sys-color-tertiary-container); border: 0; box-shadow: none; border-radius: 9999px; padding-inline: 16px;
+      }
+      html.ui-material:root :is(#live-period-display, #live-clock-display, #mobile-live-period, #mobile-live-clock) { color: var(--md-sys-color-on-tertiary-container); }
+
+      /* ---- Menu (M3E vertical menu) ---- */
+      html.ui-material:root :is(#more-menu, #pc-more-menu) { background: var(--md-sys-color-surface-container-low); border: 0; border-radius: var(--m3-shape-lg); box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+      html.ui-material:root :is(#more-menu, #pc-more-menu) :is(.text-slate-400, .text-slate-600, .ap-label) { color: var(--md-sys-color-on-surface-variant); }
+      html.ui-material:root :is(#more-menu, #pc-more-menu) > button.bg-slate-100 { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); border: 0; border-radius: var(--m3-shape-md); min-height: 44px; }
+      html.ui-material:root :is(#more-menu, #pc-more-menu) > button .text-teal-600 { color: var(--md-sys-color-primary); }
+      html.ui-material:root :is(#more-menu, #pc-more-menu) .bg-slate-200 { background: var(--md-sys-color-outline-variant); }
+      html.ui-material:root .ap-row { color: var(--md-sys-color-on-surface); min-height: 44px; border-radius: var(--m3-shape-sm); transition: border-radius var(--m3-spatial-fast), background-color var(--m3-effects); }
+      html.ui-material:root .ap-row small { color: var(--md-sys-color-on-surface-variant); }
+      html.ui-material:root .ap-row:hover { background: var(--md-sys-color-surface-container-high); }
+      html.ui-material:root .ap-row.active { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); border-radius: var(--m3-shape-md); }
+      html.ui-material:root .ap-row.active :is(small, .ap-check) { color: inherit; }
+
+      /* ---- Connected button group: Sáng/Tối/Hệ thống + tab Thứ ---- */
+      html.ui-material:root .ap-seg { background: transparent; padding: 0; gap: 2px; }
+      html.ui-material:root #mobile-tabs { gap: 2px; border: 0; }
+      html.ui-material:root :is(.ap-opt, .day-tab) {
+        background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
+        border-radius: var(--m3-shape-sm); box-shadow: none; min-height: 44px;
+        transition: border-radius var(--m3-spatial-fast), flex-grow var(--m3-spatial-fast), background-color var(--m3-effects), color var(--m3-effects);
+      }
+      html.ui-material:root :is(.ap-opt, .day-tab):first-child { border-radius: 22px var(--m3-shape-sm) var(--m3-shape-sm) 22px; }
+      html.ui-material:root :is(.ap-opt, .day-tab):last-child { border-radius: var(--m3-shape-sm) 22px 22px var(--m3-shape-sm); }
+      html.ui-material:root :is(.ap-opt, .day-tab):active { border-radius: 4px; }
+      html.ui-material:root .day-tab { min-width: 48px; padding-inline: 4px; white-space: nowrap; }
+      html.ui-material:root .day-tab:active { flex-grow: 1.25; }
+      html.ui-material:root :is(.ap-opt.active, .day-tab[aria-pressed="true"]) { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); border-radius: 22px; }
+
+      /* ---- Bảng TKB (PC) ---- */
+      html.ui-material:root thead tr { background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); border: 0; }
+      html.ui-material:root thead th { color: var(--md-sys-color-on-surface); font-weight: 700; padding-block: 14px; }
+      html.ui-material:root #tkb-tbody > tr { border: 0; background: transparent; }
+      html.ui-material:root #tkb-tbody td { border: 0; background: transparent; }
+      html.ui-material:root #tkb-tbody td[colspan] { padding: 10px 8px 6px; color: var(--md-sys-color-primary); font-weight: 750; font-size: 12px; }
+      html.ui-material:root #tkb-tbody td[colspan] span { color: inherit; }
+      html.ui-material:root #tkb-tbody td:first-child:not([colspan]) { color: var(--md-sys-color-on-surface-variant); }
+
+      /* ---- Thẻ môn học: tonal container, hover/nhấn morph góc ---- */
+      html.ui-material:root .subject-card[data-tone] {
+        background-color: var(--tone-bg); border: 0; box-shadow: none; border-radius: var(--m3-shape-md);
+        transition: border-radius var(--m3-spatial-fast), filter var(--m3-effects);
+      }
+      html.ui-material:root #mobile-timeline .subject-card[data-tone] { border-radius: var(--m3-shape-lg-inc); }
+      html.ui-material:root .subject-card[data-tone]:hover { border-radius: var(--m3-shape-xl); filter: brightness(.96); box-shadow: none; }
+      html.ui-material:root .subject-card[data-tone]:active { border-radius: var(--m3-shape-sm); transform: none; }
+      html.ui-material:root .subject-card[data-tone] :is(span, div):not(.alert-blink-icon) { color: var(--tone-fg); }
+      html.ui-material:root .subject-card[data-tone] span.material-symbols-outlined:not(.alert-blink-icon) { color: var(--tone-ac); }
+      html.ui-material:root .subject-card[data-tone] > div:last-child:not(:first-child),
+      html.ui-material:root .subject-card[data-tone] .w-9 { background: color-mix(in srgb, var(--md-sys-color-surface) 60%, transparent); box-shadow: none; border-radius: 9999px; }
+
+      /* ---- Dialog ---- */
+      html.ui-material:root :is(#subject-dialog, #apps-dialog) { background: rgba(0,0,0,.4); backdrop-filter: none; -webkit-backdrop-filter: none; }
+      html.ui-material:root :is(#subject-dialog-panel, #apps-dialog-panel) { background: var(--md-sys-color-surface-container-high); border: 0; }
+      @media (min-width: 768px) { html.ui-material:root :is(#subject-dialog-panel, #apps-dialog-panel) { border-radius: var(--m3-shape-xl-inc); } }
+      html.ui-material:root :is(#subject-dialog-panel, #apps-dialog-panel) > div:first-child { background: transparent; color: var(--md-sys-color-on-surface); }
+      html.ui-material:root :is(#subject-dialog-panel, #apps-dialog-panel) > div:first-child p { color: var(--md-sys-color-primary); }
+      html.ui-material:root :is(#dialog-icon-wrapper, #apps-dialog-panel .w-10.rounded-2xl) { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+      html.ui-material:root :is(#dialog-close-btn, #apps-close-btn) { width: 40px; height: 40px; flex-shrink: 0; background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface-variant); transition: border-radius var(--m3-spatial-fast); border-radius: 20px; }
+      html.ui-material:root :is(#dialog-close-btn, #apps-close-btn):active { border-radius: var(--m3-shape-sm); }
+      html.ui-material:root #subject-dialog-panel > div:last-child { background: transparent; border: 0; }
+      html.ui-material:root #subject-dialog-panel :is(.bg-slate-50, .bg-slate-100) { background: var(--m3-card); border: 0; border-radius: var(--m3-shape-lg); color: var(--md-sys-color-on-surface); }
+      html.ui-material:root #dialog-teacher { color: var(--md-sys-color-on-surface); }
+      html.ui-material:root #subject-dialog-panel .w-8.bg-teal-100 { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); border-radius: 9999px; }
+      html.ui-material:root #dialog-category { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border: 0; border-radius: var(--m3-shape-sm); }
+      html.ui-material:root #dialog-alert-text { background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); border: 0; }
+      html.ui-material:root #apps-dialog-panel > div:last-child { background: var(--md-sys-color-surface); }
+
+      /* ---- Dialog chọn tuần (md-dialog + toggle button) ---- */
+      html.ui-material:root md-dialog {
+        --md-dialog-container-color: var(--md-sys-color-surface-container-high);
+        --md-dialog-headline-color: var(--md-sys-color-on-surface);
+        --md-dialog-supporting-text-color: var(--md-sys-color-on-surface-variant);
+        --md-sys-color-surface-container-high: inherit;
+        --md-sys-color-on-surface: inherit;
+        --md-sys-color-on-surface-variant: inherit;
+      }
+      @media (min-width: 768px) { html.ui-material:root md-dialog { --md-dialog-container-shape: 28px; } }
+      html.ui-material:root #week-dialog-list button { min-height: 48px; flex-shrink: 0; background: var(--m3-card); color: var(--md-sys-color-on-surface); }
+      html.ui-material:root #week-dialog-list button[aria-pressed="true"] { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); border-radius: var(--m3-shape-md); }
+
+      /* ---- Bong bóng, dock thời tiết, bottom sheet ---- */
+      html.ui-material:root :is(#pc-weather-bubble, #pc-week-bubble) { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); border: 0; border-radius: var(--m3-shape-lg); }
+      html.ui-material:root :is(#pc-weather-bubble, #pc-week-bubble) > .rotate-45 { background: var(--md-sys-color-surface-container-highest); border: 0; }
+      html.ui-material:root #mobile-weather-container { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); border: 0; border-radius: var(--m3-shape-xl); box-shadow: 0 4px 16px rgba(0,0,0,.22); backdrop-filter: none; -webkit-backdrop-filter: none; }
+      html.ui-material:root :is(#pc-weather-bubble, #pc-week-bubble, #mobile-weather-container, #mobile-location-panel) :is(.text-white, .text-slate-200, .text-slate-100, .text-slate-300, .text-slate-400, .text-amber-300, .text-teal-300):not(button) { color: var(--md-sys-color-on-surface); }
+      html.ui-material:root #mobile-weather-notice > div { background: var(--md-sys-color-tertiary-container); border: 0; }
+      html.ui-material:root #mobile-weather-notice :is(div, span):not(button *) { color: var(--md-sys-color-on-tertiary-container); }
+      html.ui-material:root #mobile-weather-notice button { background: var(--md-sys-color-on-tertiary-container); color: var(--md-sys-color-tertiary-container); min-height: 32px; min-width: 48px; }
+      html.ui-material:root #mobile-location-panel { background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface); border: 0; border-radius: var(--m3-shape-xl) var(--m3-shape-xl) 0 0; }
+      html.ui-material:root #mobile-location-panel .bg-slate-700.rounded-full { background: var(--md-sys-color-outline-variant); width: 32px; }
+      html.ui-material:root #mobile-location-panel button { min-height: 56px; }
+
+      /* ---- Motion mở popup: spring ---- */
+      html.ui-material:root .zoom-fade-in { animation: zoomFadeIn var(--m3-spatial-fast) both; }
+      html.ui-material:root .slide-up-in { animation: slideUpIn var(--m3-spatial) both; }
+      html.ui-material:root #mobile-location-panel.slide-up-in { box-shadow: 0 40px 0 var(--md-sys-color-surface-container-low); }
+
+      /* ---- Loading indicator: shape morphing (MWC chưa có component này) ---- */
+      html.ui-material:root #week-loading-overlay md-circular-progress { display: none; }
+      html.ui-material:root .m3-loading { display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: var(--md-sys-color-primary-container); }
+      html.ui-material:root .m3-loading::before {
+        content: ''; width: 48px; height: 48px; background: var(--md-sys-color-on-primary-container);
+        animation: m3Morph 2.4s cubic-bezier(.42, 1.67, .21, .90) infinite;
+      }
+    }
+    @keyframes m3Morph {
+      0%, 100% { clip-path: polygon(50.0% 0.0%, 56.2% 2.9%, 61.2% 8.3%, 66.2% 10.9%, 73.0% 10.2%, 80.3% 10.6%, 84.5% 15.5%, 85.3% 22.9%, 86.4% 29.0%, 91.1% 33.0%, 97.2% 37.4%, 99.3% 43.5%, 96.0% 50.0%, 91.9% 55.5%, 91.7% 61.2%, 93.9% 68.2%, 93.3% 75.0%, 87.7% 78.9%, 80.5% 80.5%, 75.8% 83.6%, 73.0% 89.8%, 69.0% 95.9%, 62.6% 97.2%, 55.8% 94.1%, 50.0% 92.0%, 44.2% 94.1%, 37.4% 97.2%, 31.0% 95.9%, 27.0% 89.8%, 24.2% 83.6%, 19.5% 80.5%, 12.3% 78.9%, 6.7% 75.0%, 6.1% 68.2%, 8.3% 61.2%, 8.1% 55.5%, 4.0% 50.0%, 0.7% 43.5%, 2.8% 37.4%, 8.9% 33.0%, 13.6% 29.0%, 14.7% 22.9%, 15.5% 15.5%, 19.7% 10.6%, 27.0% 10.2%, 33.8% 10.9%, 38.8% 8.3%, 43.8% 2.9%); transform: rotate(0deg); }
+      25% { clip-path: polygon(50.0% 0.0%, 56.4% 1.6%, 61.9% 5.6%, 66.2% 10.8%, 69.9% 15.6%, 73.8% 19.0%, 78.7% 21.3%, 84.7% 23.3%, 90.9% 26.4%, 95.8% 31.0%, 98.1% 37.1%, 97.4% 43.8%, 94.5% 50.0%, 90.8% 55.4%, 87.9% 60.1%, 86.4% 65.1%, 86.2% 70.9%, 85.9% 77.5%, 84.2% 84.2%, 80.4% 89.6%, 74.6% 92.7%, 67.8% 93.1%, 61.1% 91.6%, 55.2% 89.8%, 50.0% 89.0%, 44.8% 89.8%, 38.9% 91.6%, 32.2% 93.1%, 25.4% 92.7%, 19.6% 89.6%, 15.8% 84.2%, 14.1% 77.5%, 13.8% 70.9%, 13.6% 65.1%, 12.1% 60.1%, 9.2% 55.4%, 5.5% 50.0%, 2.6% 43.8%, 1.9% 37.1%, 4.2% 31.0%, 9.1% 26.4%, 15.3% 23.3%, 21.3% 21.3%, 26.2% 19.0%, 30.1% 15.6%, 33.8% 10.8%, 38.1% 5.6%, 43.6% 1.6%); transform: rotate(90deg); }
+      50% { clip-path: polygon(50.0% 0.0%, 56.4% 1.4%, 62.0% 5.1%, 66.5% 10.3%, 69.8% 15.8%, 72.5% 20.7%, 75.5% 24.5%, 79.3% 27.5%, 84.2% 30.3%, 89.7% 33.5%, 94.9% 38.0%, 98.6% 43.6%, 100.0% 50.0%, 98.6% 56.4%, 94.9% 62.0%, 89.7% 66.5%, 84.2% 69.8%, 79.3% 72.5%, 75.5% 75.5%, 72.5% 79.3%, 69.8% 84.2%, 66.5% 89.7%, 62.0% 94.9%, 56.4% 98.6%, 50.0% 100.0%, 43.6% 98.6%, 38.0% 94.9%, 33.5% 89.7%, 30.3% 84.2%, 27.5% 79.3%, 24.5% 75.5%, 20.7% 72.5%, 15.8% 69.8%, 10.3% 66.5%, 5.1% 62.0%, 1.4% 56.4%, 0.0% 50.0%, 1.4% 43.6%, 5.1% 38.0%, 10.3% 33.5%, 15.8% 30.2%, 20.7% 27.5%, 24.5% 24.5%, 27.5% 20.7%, 30.2% 15.8%, 33.5% 10.3%, 38.0% 5.1%, 43.6% 1.4%); transform: rotate(180deg); }
+      75% { clip-path: polygon(50.0% 0.0%, 56.5% 0.7%, 62.6% 2.9%, 68.1% 6.2%, 72.8% 10.6%, 76.4% 15.6%, 79.0% 21.0%, 80.7% 26.5%, 81.6% 31.7%, 82.0% 36.7%, 82.1% 41.4%, 82.0% 45.8%, 82.0% 50.0%, 82.0% 54.2%, 82.1% 58.6%, 82.0% 63.3%, 81.6% 68.2%, 80.7% 73.5%, 79.0% 79.0%, 76.4% 84.4%, 72.8% 89.4%, 68.1% 93.8%, 62.6% 97.1%, 56.5% 99.3%, 50.0% 100.0%, 43.5% 99.3%, 37.4% 97.1%, 31.9% 93.8%, 27.3% 89.4%, 23.6% 84.4%, 21.0% 79.0%, 19.3% 73.5%, 18.4% 68.3%, 18.0% 63.3%, 17.9% 58.6%, 18.0% 54.2%, 18.0% 50.0%, 18.0% 45.8%, 17.9% 41.4%, 18.0% 36.7%, 18.4% 31.7%, 19.3% 26.5%, 21.0% 21.0%, 23.6% 15.6%, 27.2% 10.6%, 31.9% 6.2%, 37.4% 2.9%, 43.5% 0.7%); transform: rotate(270deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.ui-material:root :is(.expressive-btn, .day-tab, .ap-opt, .ap-row, .subject-card) { transition: none !important; }
+      html.ui-material:root :is(.zoom-fade-in, .slide-up-in) { animation-duration: .01s !important; }
+      html.ui-material:root .m3-loading::before { animation-duration: 6s; animation-timing-function: linear; }
+    }
   </style>
 </head>
 <body class="min-h-screen w-full flex flex-col justify-between p-3 md:p-6 pb-24 md:pb-6 bg-slate-50 text-slate-800">
@@ -1107,6 +1382,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
   <!-- LỚP PHỦ LOADING KHI CHUYỂN TUẦN (PC + Mobile) -->
   <div id="week-loading-overlay" class="hidden no-print fixed inset-0 z-[60] bg-slate-900/40 backdrop-blur-sm flex items-center justify-center">
     <md-circular-progress indeterminate style="--md-circular-progress-size: 48px;"></md-circular-progress>
+    <div class="m3-loading" role="progressbar" aria-label="Đang tải"></div>
   </div>
 
   <!-- MOBILE WEATHER CONTAINER -->
@@ -1341,6 +1617,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
 
     function updateActiveTabUI(dayKey) {
       document.querySelectorAll('.day-tab').forEach(t => {
+        t.setAttribute('aria-pressed', String(t.getAttribute('data-day') === dayKey));
         if (t.getAttribute('data-day') === dayKey) {
           t.classList.remove('bg-slate-100', 'text-slate-600');
           t.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
@@ -1444,7 +1721,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
               const cellClass = cell.alert ? 'alert-blink-cell' : '';
               html += `
                 <td class="p-1">
-                  <div onclick="openSubjectDialog('${escAttr(cell.sub)}', '${escAttr(cell.teacher || '')}', '${day}', ${idx + 1}, ${isChieu}, '${escAttr(cell.alert || '')}')" 
+                  <div data-tone="${style.bg.split('-')[1]}" onclick="openSubjectDialog('${escAttr(cell.sub)}', '${escAttr(cell.teacher || '')}', '${day}', ${idx + 1}, ${isChieu}, '${escAttr(cell.alert || '')}')" 
                        class="subject-card cursor-pointer p-2 rounded-xl ${style.bg} border ${style.border} flex flex-col items-center hover:shadow-md transition-all ${cellClass}">
                     <span class="material-symbols-outlined ${iconClass} text-base mb-0.5">${style.icon}</span>
                     <span class="font-bold ${style.text} text-xs">${cell.sub}</span>
@@ -1485,7 +1762,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
             const iconClass = cell.alert ? `${style.iconColor} alert-blink-icon` : style.iconColor;
             const cellClass = cell.alert ? 'alert-blink-cell' : '';
             html += `
-              <div onclick="openSubjectDialog('${escAttr(cell.sub)}', '${escAttr(cell.teacher || '')}', '${dayKey}', ${idx + 1}, ${isChieu}, '${escAttr(cell.alert || '')}')" 
+              <div data-tone="${style.bg.split('-')[1]}" onclick="openSubjectDialog('${escAttr(cell.sub)}', '${escAttr(cell.teacher || '')}', '${dayKey}', ${idx + 1}, ${isChieu}, '${escAttr(cell.alert || '')}')" 
                    class="subject-card active:scale-95 transition-transform p-3 rounded-2xl ${style.bg} border ${style.border} flex items-center justify-between shadow-sm cursor-pointer ${cellClass}">
                 <div class="flex items-center gap-3">
                   <div class="w-9 h-9 rounded-xl bg-white/80 flex items-center justify-center shadow-xs">
@@ -1853,6 +2130,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
         const isSelected = i === selectedWeek;
         const btn = document.createElement('button');
         btn.type = 'button';
+        btn.setAttribute('aria-pressed', String(isSelected));
         btn.className = `expressive-btn w-full md:w-auto text-sm md:text-xs font-bold py-3 md:py-2 rounded-xl border cursor-pointer ${
           isSelected
             ? 'bg-teal-700 text-white border-teal-700'
