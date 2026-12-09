@@ -1045,11 +1045,10 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       html.ui-material:root .m3-loading::before { animation-duration: 6s; animation-timing-function: linear; }
     }
     /* =====================================================================
-       M3 Expressive PRINT: bản in Material You (luôn dùng màu sáng, 1 trang A4 ngang).
-       Liquid Glass giữ nguyên bản in cũ.
+       M3 Expressive PRINT: bản in dùng chung cho Material You và Liquid Glass (luôn màu sáng, 1 trang A4 ngang, footer ở cuối trang).
        ===================================================================== */
     @media print {
-      html.ui-material:root {
+      html:root {
         --md-sys-color-primary: #1d6a63;
         --md-sys-color-on-primary: #e2fffa;
         --md-sys-color-primary-container: #a8f0e7;
@@ -1081,51 +1080,52 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
         --md-sys-color-inverse-on-surface: #999e9c;
         --md-sys-color-inverse-primary: #b6fef5;
       }
-      html.ui-material:root [data-tone="sky"] { --tone-bg: #c0e8ff; --tone-fg: #002330; --tone-ac: #005c7a; }
-      html.ui-material:root [data-tone="rose"] { --tone-bg: #ffdad3; --tone-fg: #460500; --tone-ac: #8f3929; }
-      html.ui-material:root [data-tone="indigo"] { --tone-bg: #dbe1ff; --tone-fg: #001b53; --tone-ac: #33519f; }
-      html.ui-material:root [data-tone="teal"] { --tone-bg: #88f5e8; --tone-fg: #002521; --tone-ac: #006058; }
-      html.ui-material:root [data-tone="cyan"] { --tone-bg: #95f1ff; --tone-fg: #002428; --tone-ac: #005e68; }
-      html.ui-material:root [data-tone="emerald"] { --tone-bg: #85f7d8; --tone-fg: #00251d; --tone-ac: #00604f; }
-      html.ui-material:root [data-tone="orange"] { --tone-bg: #ffdcc5; --tone-fg: #361700; --tone-ac: #864300; }
-      html.ui-material:root [data-tone="purple"] { --tone-bg: #e7deff; --tone-fg: #220763; --tone-ac: #59479b; }
-      html.ui-material:root [data-tone="lime"] { --tone-bg: #a8f5a6; --tone-fg: #002607; --tone-ac: #176224; }
-      html.ui-material:root [data-tone="pink"] { --tone-bg: #ffd8eb; --tone-fg: #430032; --tone-ac: #86386b; }
-      html.ui-material:root [data-tone="stone"] { --tone-bg: #eae1db; --tone-fg: #231f1b; --tone-ac: #59544f; }
-      html.ui-material:root [data-tone="amber"] { --tone-bg: #ffddb5; --tone-fg: #2f1b00; --tone-ac: #764c00; }
-      html.ui-material:root [data-tone="slate"] { --tone-bg: #dbe4ed; --tone-fg: #182127; --tone-ac: #4d565d; }
-      html.ui-material:root body { background: #fff !important; color: var(--md-sys-color-on-surface) !important; font-optical-sizing: auto; }
-      html.ui-material:root main { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; min-height: 0 !important; justify-content: flex-start !important; overflow: visible !important; flex: 0 0 auto !important; }
-      html.ui-material:root #pc-view { overflow: visible !important; }
+      html:root [data-tone="sky"] { --tone-bg: #c0e8ff; --tone-fg: #002330; --tone-ac: #005c7a; }
+      html:root [data-tone="rose"] { --tone-bg: #ffdad3; --tone-fg: #460500; --tone-ac: #8f3929; }
+      html:root [data-tone="indigo"] { --tone-bg: #dbe1ff; --tone-fg: #001b53; --tone-ac: #33519f; }
+      html:root [data-tone="teal"] { --tone-bg: #88f5e8; --tone-fg: #002521; --tone-ac: #006058; }
+      html:root [data-tone="cyan"] { --tone-bg: #95f1ff; --tone-fg: #002428; --tone-ac: #005e68; }
+      html:root [data-tone="emerald"] { --tone-bg: #85f7d8; --tone-fg: #00251d; --tone-ac: #00604f; }
+      html:root [data-tone="orange"] { --tone-bg: #ffdcc5; --tone-fg: #361700; --tone-ac: #864300; }
+      html:root [data-tone="purple"] { --tone-bg: #e7deff; --tone-fg: #220763; --tone-ac: #59479b; }
+      html:root [data-tone="lime"] { --tone-bg: #a8f5a6; --tone-fg: #002607; --tone-ac: #176224; }
+      html:root [data-tone="pink"] { --tone-bg: #ffd8eb; --tone-fg: #430032; --tone-ac: #86386b; }
+      html:root [data-tone="stone"] { --tone-bg: #eae1db; --tone-fg: #231f1b; --tone-ac: #59544f; }
+      html:root [data-tone="amber"] { --tone-bg: #ffddb5; --tone-fg: #2f1b00; --tone-ac: #764c00; }
+      html:root [data-tone="slate"] { --tone-bg: #dbe4ed; --tone-fg: #182127; --tone-ac: #4d565d; }
+      html:root body { background: #fff !important; color: var(--md-sys-color-on-surface) !important; font-optical-sizing: auto; }
+      html:root main { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; min-height: 0 !important; justify-content: flex-start !important; overflow: visible !important; flex: 0 0 auto !important; }
+      html:root #pc-view { overflow: visible !important; }
 
-      html.ui-material:root header { background: var(--md-sys-color-surface-container) !important; border: 0 !important; border-radius: 28px !important; padding: 10px 16px !important; margin-bottom: 8px !important; }
-      html.ui-material:root header h1 { color: var(--md-sys-color-on-surface) !important; font-weight: 750 !important; font-variation-settings: 'ROND' 100; }
-      html.ui-material:root header p { color: var(--md-sys-color-on-surface-variant) !important; }
-      html.ui-material:root header h1 > span.rounded-full { background: var(--md-sys-color-secondary-container) !important; color: var(--md-sys-color-on-secondary-container) !important; border: 0 !important; }
-      html.ui-material:root header .w-10.h-10.bg-teal-100 { background: var(--md-sys-color-primary-container) !important; color: var(--md-sys-color-on-primary-container) !important; border-radius: 0 !important; box-shadow: none !important; clip-path: polygon(50.0% 0.0%, 56.3% 2.3%, 61.6% 6.7%, 66.9% 9.1%, 73.5% 9.3%, 80.3% 10.5%, 84.7% 15.3%, 86.4% 22.1%, 88.1% 28.0%, 92.4% 32.5%, 97.4% 37.3%, 99.3% 43.5%, 97.0% 50.0%, 93.8% 55.8%, 93.3% 61.6%, 94.5% 68.4%, 93.3% 75.0%, 88.2% 79.3%, 81.7% 81.7%, 76.9% 85.1%, 73.5% 90.7%, 69.0% 96.0%, 62.7% 97.4%, 56.0% 95.5%, 50.0% 94.0%, 44.0% 95.5%, 37.3% 97.4%, 31.0% 96.0%, 26.5% 90.7%, 23.1% 85.1%, 18.3% 81.7%, 11.8% 79.3%, 6.7% 75.0%, 5.5% 68.4%, 6.7% 61.6%, 6.2% 55.8%, 3.0% 50.0%, 0.7% 43.5%, 2.6% 37.3%, 7.6% 32.5%, 11.9% 28.0%, 13.6% 22.1%, 15.3% 15.3%, 19.7% 10.5%, 26.5% 9.3%, 33.1% 9.1%, 38.4% 6.7%, 43.7% 2.3%); }
+      html:root header { background: var(--md-sys-color-surface-container) !important; border: 0 !important; border-radius: 28px !important; padding: 10px 16px !important; margin-bottom: 8px !important; }
+      html:root header h1 { color: var(--md-sys-color-on-surface) !important; font-weight: 750 !important; font-variation-settings: 'ROND' 100; }
+      html:root header p { color: var(--md-sys-color-on-surface-variant) !important; }
+      html:root header h1 > span.rounded-full { background: var(--md-sys-color-secondary-container) !important; color: var(--md-sys-color-on-secondary-container) !important; border: 0 !important; }
+      html:root header .w-10.h-10.bg-teal-100 { background: var(--md-sys-color-primary-container) !important; color: var(--md-sys-color-on-primary-container) !important; border-radius: 0 !important; box-shadow: none !important; clip-path: polygon(50.0% 0.0%, 56.3% 2.3%, 61.6% 6.7%, 66.9% 9.1%, 73.5% 9.3%, 80.3% 10.5%, 84.7% 15.3%, 86.4% 22.1%, 88.1% 28.0%, 92.4% 32.5%, 97.4% 37.3%, 99.3% 43.5%, 97.0% 50.0%, 93.8% 55.8%, 93.3% 61.6%, 94.5% 68.4%, 93.3% 75.0%, 88.2% 79.3%, 81.7% 81.7%, 76.9% 85.1%, 73.5% 90.7%, 69.0% 96.0%, 62.7% 97.4%, 56.0% 95.5%, 50.0% 94.0%, 44.0% 95.5%, 37.3% 97.4%, 31.0% 96.0%, 26.5% 90.7%, 23.1% 85.1%, 18.3% 81.7%, 11.8% 79.3%, 6.7% 75.0%, 5.5% 68.4%, 6.7% 61.6%, 6.2% 55.8%, 3.0% 50.0%, 0.7% 43.5%, 2.6% 37.3%, 7.6% 32.5%, 11.9% 28.0%, 13.6% 22.1%, 15.3% 15.3%, 19.7% 10.5%, 26.5% 9.3%, 33.1% 9.1%, 38.4% 6.7%, 43.7% 2.3%); }
 
-      html.ui-material:root table { border-collapse: separate !important; border-spacing: 0 !important; }
-      html.ui-material:root th, html.ui-material:root td { border: 0 !important; padding: 2px !important; }
-      html.ui-material:root thead tr { background: transparent !important; border: 0 !important; }
-      html.ui-material:root thead th { background: var(--md-sys-color-primary) !important; color: var(--md-sys-color-on-primary) !important; font-weight: 700 !important; padding: 7px 2px !important; }
-      html.ui-material:root thead th:first-child { border-top-left-radius: 16px; }
-      html.ui-material:root thead th:last-child { border-top-right-radius: 16px; }
-      html.ui-material:root #tkb-tbody > tr { border: 0 !important; background: transparent !important; }
-      html.ui-material:root #tkb-tbody td[colspan] { background: var(--md-sys-color-secondary-container) !important; color: var(--md-sys-color-on-secondary-container) !important; font-weight: 750 !important; padding: 4px 8px !important; }
-      html.ui-material:root #tkb-tbody td[colspan] span { color: inherit !important; }
-      html.ui-material:root #tkb-tbody td:first-child:not([colspan]) { background: transparent !important; color: var(--md-sys-color-on-surface-variant) !important; font-weight: 700 !important; }
+      html:root table { border-collapse: separate !important; border-spacing: 0 !important; }
+      html:root th, html:root td { border: 0 !important; padding: 2px !important; }
+      html:root thead tr { background: transparent !important; border: 0 !important; }
+      html:root thead th { background: var(--md-sys-color-primary) !important; color: var(--md-sys-color-on-primary) !important; font-weight: 700 !important; padding: 7px 2px !important; }
+      html:root thead th:first-child { border-top-left-radius: 16px; }
+      html:root thead th:last-child { border-top-right-radius: 16px; }
+      html:root #tkb-tbody > tr { border: 0 !important; background: transparent !important; }
+      html:root #tkb-tbody td[colspan] { background: var(--md-sys-color-secondary-container) !important; color: var(--md-sys-color-on-secondary-container) !important; font-weight: 750 !important; padding: 4px 8px !important; }
+      html:root #tkb-tbody td[colspan] span { color: inherit !important; }
+      html:root #tkb-tbody td:first-child:not([colspan]) { background: transparent !important; color: var(--md-sys-color-on-surface-variant) !important; font-weight: 700 !important; }
 
-      html.ui-material:root .subject-card[data-tone] { background: var(--tone-bg) !important; border: 0 !important; border-radius: 14px !important; padding: 0 2px !important; box-shadow: none !important; }
-      html.ui-material:root .subject-card[data-tone] :is(span, div):not(.alert-blink-icon) { color: var(--tone-fg) !important; }
-      html.ui-material:root .subject-card[data-tone] span.material-symbols-outlined:not(.alert-blink-icon) { color: var(--tone-ac) !important; font-size: var(--pf-icon, 14px) !important; }
-      html.ui-material:root .subject-card[data-tone] .font-bold { font-size: var(--pf-name, 11px) !important; line-height: 1.15 !important; font-weight: 750 !important; }
-      html.ui-material:root .subject-card[data-tone] .teacher-name { font-size: var(--pf-teacher, 9px) !important; line-height: 1.1 !important; opacity: .85; }
+      html:root .subject-card[data-tone] { background: var(--tone-bg) !important; border: 0 !important; border-radius: 14px !important; padding: 0 2px !important; box-shadow: none !important; }
+      html:root .subject-card[data-tone] :is(span, div):not(.alert-blink-icon) { color: var(--tone-fg) !important; }
+      html:root .subject-card[data-tone] span.material-symbols-outlined:not(.alert-blink-icon) { color: var(--tone-ac) !important; font-size: var(--pf-icon, 14px) !important; }
+      html:root .subject-card[data-tone] .font-bold { font-size: var(--pf-name, 11px) !important; line-height: 1.15 !important; font-weight: 750 !important; }
+      html:root .subject-card[data-tone] .teacher-name { font-size: var(--pf-teacher, 9px) !important; line-height: 1.1 !important; opacity: .85; }
 
-      html.ui-material:root footer, html.ui-material:root footer :is(div, span) { color: var(--md-sys-color-on-surface-variant) !important; }
+      html:root footer { margin-top: auto !important; }
+      html:root footer, html:root footer :is(div, span) { color: var(--md-sys-color-on-surface-variant) !important; }
     }
     /* M3 Expressive: chữ bo tròn (trục ROND của Google Sans Flex), áp cho toàn bộ chữ gồm tên tiết, tên môn, tên GV. Icon có font-variation-settings riêng nên không bị ảnh hưởng. */
-    html.ui-material:root body { font-variation-settings: 'ROND' 100; }
-    html.ui-material:root :is(h1, h2, h3, th, td, button, .subject-card, .subject-card *, .day-tab, .ap-opt, .ap-row):not(.material-symbols-outlined) { font-variation-settings: 'ROND' 100; }
+    html:root body { font-variation-settings: 'ROND' 100; }
+    html:root :is(h1, h2, h3, th, td, button, .subject-card, .subject-card *, .day-tab, .ap-opt, .ap-row):not(.material-symbols-outlined) { font-variation-settings: 'ROND' 100; }
   </style>
 </head>
 <body class="min-h-screen w-full flex flex-col justify-between p-3 md:p-6 pb-24 md:pb-6 bg-slate-50 text-slate-800">
