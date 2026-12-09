@@ -1103,6 +1103,9 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
 
       html.ui-material:root footer, html.ui-material:root footer :is(div, span) { color: var(--md-sys-color-on-surface-variant) !important; }
     }
+    /* M3 Expressive: chữ bo tròn (trục ROND của Google Sans Flex), áp cho toàn bộ chữ gồm tên tiết, tên môn, tên GV. Icon có font-variation-settings riêng nên không bị ảnh hưởng. */
+    html.ui-material:root body { font-variation-settings: 'ROND' 100; }
+    html.ui-material:root :is(h1, h2, h3, th, td, button, .subject-card, .subject-card *, .day-tab, .ap-opt, .ap-row):not(.material-symbols-outlined) { font-variation-settings: 'ROND' 100; }
   </style>
 </head>
 <body class="min-h-screen w-full flex flex-col justify-between p-3 md:p-6 pb-24 md:pb-6 bg-slate-50 text-slate-800">
@@ -1637,7 +1640,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       'SỬ': { bg: 'bg-orange-50/80', border: 'border-orange-200/60', icon: 'history_edu', text: 'text-orange-950', teacherText: 'text-orange-800', iconColor: 'text-orange-600' },
       'GDKT&PL': { bg: 'bg-purple-50/80', border: 'border-purple-200/60', icon: 'balance', text: 'text-purple-950', teacherText: 'text-purple-800', iconColor: 'text-purple-600' },
       'GDTC': { bg: 'bg-lime-50/80', border: 'border-lime-200/60', icon: 'sports_soccer', text: 'text-lime-950', teacherText: 'text-lime-800', iconColor: 'text-lime-600' },
-      'GD Quốc Phòng': { bg: 'bg-stone-100/90', border: 'border-stone-300/60', icon: 'shield', text: 'text-stone-900', teacherText: 'text-stone-700', iconColor: 'text-stone-600' },
+      'GD QUỐC PHÒNG': { bg: 'bg-stone-100/90', border: 'border-stone-300/60', icon: 'shield', text: 'text-stone-900', teacherText: 'text-stone-700', iconColor: 'text-stone-600' },
       'HĐTN': { bg: 'bg-amber-50/80', border: 'border-amber-200/60', icon: 'groups', text: 'text-amber-950', teacherText: 'text-amber-800', iconColor: 'text-amber-600' },
       'DEFAULT': { bg: 'bg-slate-100/80', border: 'border-slate-200', icon: 'school', text: 'text-slate-900', teacherText: 'text-slate-700', iconColor: 'text-slate-600' }
     };
