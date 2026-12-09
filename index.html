@@ -390,11 +390,24 @@
         border: 1px solid #000 !important;
       }
 
+      /* Vừa khung in: số hàng tiết (--pr) do JS đặt, chiều cao hàng và cỡ chữ tự co theo (ngân sách ~128mm cho phần thân bảng trên A4 ngang) */
+      :root {
+        --pr: 8;
+        --prh: min(15mm, calc(128mm / var(--pr) - 1mm));
+        --pf-name: min(11px, calc(var(--prh) * .19));
+        --pf-teacher: min(9px, calc(var(--prh) * .155));
+        --pf-icon: min(14px, calc(var(--prh) * .25));
+      }
+      main { min-height: 0 !important; justify-content: flex-start !important; flex: 0 0 auto !important; }
+      #tkb-tbody td:not([colspan]) { height: var(--prh); }
       table { min-width: 100% !important; table-layout: fixed !important; }
       th, td { padding: 1.5px !important; border-color: #000000 !important; }
 
       .subject-card {
-        padding: 2px 1px !important;
+        padding: 0 1px !important;
+        height: var(--prh) !important;
+        box-sizing: border-box !important;
+        justify-content: center !important;
         border-radius: 6px !important;
         border: 1px solid #666666 !important;
         background-color: #ffffff !important;
@@ -403,19 +416,19 @@
 
       .subject-card span.material-symbols-outlined {
         display: block !important;
-        font-size: 13px !important;
+        font-size: var(--pf-icon, 13px) !important;
         margin-bottom: 0px !important;
         color: #000000 !important;
       }
 
       .subject-card .font-bold {
-        font-size: 10px !important;
+        font-size: var(--pf-name, 10px) !important;
         line-height: 1.1 !important;
         color: #000000 !important;
       }
 
       .subject-card .teacher-name {
-        font-size: 8.5px !important;
+        font-size: var(--pf-teacher, 8.5px) !important;
         line-height: 1 !important;
         color: #000000 !important;
       }
@@ -477,6 +490,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       html.dark .bg-emerald-50\/80{background-color:rgba(2,44,34,0.8)}
       html.dark .bg-indigo-50\/80{background-color:rgba(30,27,75,0.8)}
       html.dark .bg-lime-50\/80{background-color:rgba(26,46,5,0.8)}
+      html.dark .bg-pink-50\/80{background-color:rgba(46,5,26,0.8)}
       html.dark .bg-orange-50\/80{background-color:rgba(67,20,7,0.8)}
       html.dark .bg-purple-50\/80{background-color:rgba(59,7,100,0.8)}
       html.dark .bg-red-50{background-color:#450a0a}
@@ -505,6 +519,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       html.dark .border-emerald-200\/60{border-color:rgba(4,120,87,0.6)}
       html.dark .border-indigo-200\/60{border-color:rgba(67,56,202,0.6)}
       html.dark .border-lime-200\/60{border-color:rgba(77,124,15,0.6)}
+      html.dark .border-pink-200\/60{border-color:rgba(157,23,77,0.6)}
       html.dark .border-orange-200\/60{border-color:rgba(194,65,12,0.6)}
       html.dark .border-purple-200\/60{border-color:rgba(126,34,206,0.6)}
       html.dark .border-red-200\/60{border-color:rgba(185,28,28,0.6)}
@@ -533,7 +548,9 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       html.dark .text-indigo-600{color:#c7d2fe}
       html.dark .text-indigo-800{color:#e0e7ff}
       html.dark .text-lime-600{color:#d9f99d}
+      html.dark .text-pink-600{color:#fbcfe8}
       html.dark .text-lime-800{color:#ecfccb}
+      html.dark .text-pink-800{color:#fce7f3}
       html.dark .text-orange-600{color:#fed7aa}
       html.dark .text-orange-800{color:#ffedd5}
       html.dark .text-purple-600{color:#e9d5ff}
@@ -797,6 +814,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       html.ui-material:root [data-tone="orange"] { --tone-bg: #ffdcc5; --tone-fg: #361700; --tone-ac: #864300; }
       html.ui-material:root [data-tone="purple"] { --tone-bg: #e7deff; --tone-fg: #220763; --tone-ac: #59479b; }
       html.ui-material:root [data-tone="lime"] { --tone-bg: #a8f5a6; --tone-fg: #002607; --tone-ac: #176224; }
+      html.ui-material:root [data-tone="pink"] { --tone-bg: #ffd8eb; --tone-fg: #430032; --tone-ac: #86386b; }
       html.ui-material:root [data-tone="stone"] { --tone-bg: #eae1db; --tone-fg: #231f1b; --tone-ac: #59544f; }
       html.ui-material:root [data-tone="amber"] { --tone-bg: #ffddb5; --tone-fg: #2f1b00; --tone-ac: #764c00; }
       html.ui-material:root [data-tone="slate"] { --tone-bg: #dbe4ed; --tone-fg: #182127; --tone-ac: #4d565d; }
@@ -841,6 +859,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       html.ui-material.dark:root [data-tone="orange"] { --tone-bg: #713700; --tone-fg: #ffe3d2; --tone-ac: #ffb784; }
       html.ui-material.dark:root [data-tone="purple"] { --tone-bg: #4a388c; --tone-fg: #ece4ff; --tone-ac: #ccbeff; }
       html.ui-material.dark:root [data-tone="lime"] { --tone-bg: #005318; --tone-fg: #adfbab; --tone-ac: #8dd88c; }
+      html.ui-material.dark:root [data-tone="pink"] { --tone-bg: #752a5d; --tone-fg: #ffe0ee; --tone-ac: #ffaedc; }
       html.ui-material.dark:root [data-tone="stone"] { --tone-bg: #4b4641; --tone-fg: #efe7e0; --tone-ac: #cdc5bf; }
       html.ui-material.dark:root [data-tone="amber"] { --tone-bg: #633f00; --tone-fg: #ffe4c5; --tone-ac: #ffb955; }
       html.ui-material.dark:root [data-tone="slate"] { --tone-bg: #3f484f; --tone-fg: #e0e9f2; --tone-ac: #bec8d0; }
@@ -1071,6 +1090,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       html.ui-material:root [data-tone="orange"] { --tone-bg: #ffdcc5; --tone-fg: #361700; --tone-ac: #864300; }
       html.ui-material:root [data-tone="purple"] { --tone-bg: #e7deff; --tone-fg: #220763; --tone-ac: #59479b; }
       html.ui-material:root [data-tone="lime"] { --tone-bg: #a8f5a6; --tone-fg: #002607; --tone-ac: #176224; }
+      html.ui-material:root [data-tone="pink"] { --tone-bg: #ffd8eb; --tone-fg: #430032; --tone-ac: #86386b; }
       html.ui-material:root [data-tone="stone"] { --tone-bg: #eae1db; --tone-fg: #231f1b; --tone-ac: #59544f; }
       html.ui-material:root [data-tone="amber"] { --tone-bg: #ffddb5; --tone-fg: #2f1b00; --tone-ac: #764c00; }
       html.ui-material:root [data-tone="slate"] { --tone-bg: #dbe4ed; --tone-fg: #182127; --tone-ac: #4d565d; }
@@ -1095,11 +1115,11 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       html.ui-material:root #tkb-tbody td[colspan] span { color: inherit !important; }
       html.ui-material:root #tkb-tbody td:first-child:not([colspan]) { background: transparent !important; color: var(--md-sys-color-on-surface-variant) !important; font-weight: 700 !important; }
 
-      html.ui-material:root .subject-card[data-tone] { background: var(--tone-bg) !important; border: 0 !important; border-radius: 14px !important; padding: 4px 2px !important; box-shadow: none !important; }
+      html.ui-material:root .subject-card[data-tone] { background: var(--tone-bg) !important; border: 0 !important; border-radius: 14px !important; padding: 0 2px !important; box-shadow: none !important; }
       html.ui-material:root .subject-card[data-tone] :is(span, div):not(.alert-blink-icon) { color: var(--tone-fg) !important; }
-      html.ui-material:root .subject-card[data-tone] span.material-symbols-outlined:not(.alert-blink-icon) { color: var(--tone-ac) !important; font-size: 14px !important; }
-      html.ui-material:root .subject-card[data-tone] .font-bold { font-size: 11px !important; line-height: 1.15 !important; font-weight: 750 !important; }
-      html.ui-material:root .subject-card[data-tone] .teacher-name { font-size: 9px !important; line-height: 1.1 !important; opacity: .85; }
+      html.ui-material:root .subject-card[data-tone] span.material-symbols-outlined:not(.alert-blink-icon) { color: var(--tone-ac) !important; font-size: var(--pf-icon, 14px) !important; }
+      html.ui-material:root .subject-card[data-tone] .font-bold { font-size: var(--pf-name, 11px) !important; line-height: 1.15 !important; font-weight: 750 !important; }
+      html.ui-material:root .subject-card[data-tone] .teacher-name { font-size: var(--pf-teacher, 9px) !important; line-height: 1.1 !important; opacity: .85; }
 
       html.ui-material:root footer, html.ui-material:root footer :is(div, span) { color: var(--md-sys-color-on-surface-variant) !important; }
     }
@@ -1641,6 +1661,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       'GDKT&PL': { bg: 'bg-purple-50/80', border: 'border-purple-200/60', icon: 'balance', text: 'text-purple-950', teacherText: 'text-purple-800', iconColor: 'text-purple-600' },
       'GDTC': { bg: 'bg-lime-50/80', border: 'border-lime-200/60', icon: 'sports_soccer', text: 'text-lime-950', teacherText: 'text-lime-800', iconColor: 'text-lime-600' },
       'GD QUỐC PHÒNG': { bg: 'bg-stone-100/90', border: 'border-stone-300/60', icon: 'shield', text: 'text-stone-900', teacherText: 'text-stone-700', iconColor: 'text-stone-600' },
+      'GDĐP': { bg: 'bg-pink-50/80', border: 'border-pink-200/60', icon: 'location_city', text: 'text-pink-950', teacherText: 'text-pink-800', iconColor: 'text-pink-600' },
       'HĐTN': { bg: 'bg-amber-50/80', border: 'border-amber-200/60', icon: 'groups', text: 'text-amber-950', teacherText: 'text-amber-800', iconColor: 'text-amber-600' },
       'DEFAULT': { bg: 'bg-slate-100/80', border: 'border-slate-200', icon: 'school', text: 'text-slate-900', teacherText: 'text-slate-700', iconColor: 'text-slate-600' }
     };
@@ -3606,5 +3627,20 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       window.TKB = TKB;
     })();
   </script>
+<script>
+  // In: đếm số hàng tiết để CSS tự co hàng/chữ cho vừa 1 trang A4 ngang
+  (function () {
+    function setPrintRows() {
+      var tb = document.getElementById('tkb-tbody');
+      if (!tb) return;
+      var n = Array.prototype.filter.call(tb.children, function (tr) { return !tr.querySelector('td[colspan]'); }).length;
+      document.documentElement.style.setProperty('--pr', String(Math.max(n, 1)));
+    }
+    window.addEventListener('beforeprint', setPrintRows);
+    var tb = document.getElementById('tkb-tbody');
+    if (tb) new MutationObserver(setPrintRows).observe(tb, { childList: true });
+    setPrintRows();
+  })();
+</script>
 </body>
 </html>
