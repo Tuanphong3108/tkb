@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,400..800,0..100&display=swap" rel="stylesheet">
   
-  <!-- Material Symbols Outline -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0" />
+  <!-- Material Symbols Rounded -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0" />
   <!-- Apple iOS PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -77,7 +77,7 @@
     function swapIcons() {
       if (!ready) return;
       if (observer) observer.disconnect();
-      var list = document.querySelectorAll('.material-symbols-outlined');
+      var list = document.querySelectorAll('.material-symbols-rounded');
       for (var i = 0; i < list.length; i++) {
         var el = list[i], cur = el.textContent.trim(), name;
         if (el.dataset.sfc && el.dataset.sfc === cur) name = el.dataset.mi;
@@ -123,15 +123,15 @@
     var PICKER_HTML =
       '<div class="ap-label">GIAO DIỆN</div>' +
       '<div class="ap-seg">' +
-        '<button type="button" class="ap-opt" data-theme-opt="dark"><span class="material-symbols-outlined">dark_mode</span><span>Tối</span></button>' +
-        '<button type="button" class="ap-opt" data-theme-opt="light"><span class="material-symbols-outlined">light_mode</span><span>Sáng</span></button>' +
-        '<button type="button" class="ap-opt" data-theme-opt="system"><span class="material-symbols-outlined">brightness_auto</span><span>Hệ thống</span></button>' +
+        '<button type="button" class="ap-opt" data-theme-opt="dark"><span class="material-symbols-rounded">dark_mode</span><span>Tối</span></button>' +
+        '<button type="button" class="ap-opt" data-theme-opt="light"><span class="material-symbols-rounded">light_mode</span><span>Sáng</span></button>' +
+        '<button type="button" class="ap-opt" data-theme-opt="system"><span class="material-symbols-rounded">brightness_auto</span><span>Hệ thống</span></button>' +
       '</div>' +
       '<div class="ap-label" style="margin-top:6px">UI</div>' +
       '<div class="ap-list">' +
-        '<button type="button" class="ap-row" data-ui-opt="system"><span class="material-symbols-outlined">computer</span><span>Hệ thống <small data-sys-hint></small></span><span class="material-symbols-outlined ap-check">check</span></button>' +
-        '<button type="button" class="ap-row" data-ui-opt="glass"><span class="material-symbols-outlined">water_drop</span><span>Liquid Glass</span><span class="material-symbols-outlined ap-check">check</span></button>' +
-        '<button type="button" class="ap-row" data-ui-opt="material"><span class="material-symbols-outlined">palette</span><span>Material You</span><span class="material-symbols-outlined ap-check">check</span></button>' +
+        '<button type="button" class="ap-row" data-ui-opt="system"><span class="material-symbols-rounded">computer</span><span>Hệ thống <small data-sys-hint></small></span><span class="material-symbols-rounded ap-check">check</span></button>' +
+        '<button type="button" class="ap-row" data-ui-opt="glass"><span class="material-symbols-rounded">water_drop</span><span>Liquid Glass</span><span class="material-symbols-rounded ap-check">check</span></button>' +
+        '<button type="button" class="ap-row" data-ui-opt="material"><span class="material-symbols-rounded">palette</span><span>Material You</span><span class="material-symbols-rounded ap-check">check</span></button>' +
       '</div>';
 
     function updatePickers() {
@@ -229,11 +229,11 @@
       -webkit-tap-highlight-color: transparent;
     }
     
-    .material-symbols-outlined {
+    .material-symbols-rounded {
       font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
       transition: font-variation-settings 0.2s ease, transform 0.2s ease;
     }
-    .subject-card:hover .material-symbols-outlined {
+    .subject-card:hover .material-symbols-rounded {
       font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
       transform: scale(1.08);
     }
@@ -414,7 +414,7 @@
         box-shadow: none !important;
       }
 
-      .subject-card span.material-symbols-outlined {
+      .subject-card span.material-symbols-rounded {
         display: block !important;
         font-size: var(--pf-icon, 13px) !important;
         margin-bottom: 0px !important;
@@ -438,11 +438,11 @@
     .ap-label { font-size: 11px; font-weight: 700; color: #94a3b8; padding: 0 4px; }
     .ap-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 3px; border-radius: 14px; background: rgba(100,116,139,.14); }
     .ap-opt { border: 0; background: transparent; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 11px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
-    .ap-opt .material-symbols-outlined { font-size: 18px; }
+    .ap-opt .material-symbols-rounded { font-size: 18px; }
     .ap-opt.active { background: #fff; color: #0f766e; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
     .ap-list { display: flex; flex-direction: column; gap: 2px; }
     .ap-row { border: 0; background: transparent; display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 8px; border-radius: 12px; font-size: 12px; font-weight: 700; color: #334155; text-align: left; cursor: pointer; transition: background .2s, color .2s; }
-    .ap-row .material-symbols-outlined { font-size: 18px; }
+    .ap-row .material-symbols-rounded { font-size: 18px; }
     .ap-row small { font-size: 10px; font-weight: 600; color: #94a3b8; }
     .ap-row:hover { background: rgba(100,116,139,.12); }
     .ap-row .ap-check { margin-left: auto; font-size: 16px; color: #0d9488; opacity: 0; }
@@ -451,7 +451,7 @@
     #pc-more-menu { transform-origin: top right; }
 
     /* ================= SF Symbols (chỉ bật trên máy Apple có font SF) ================= */
-    .material-symbols-outlined.sf-sym {
+    .material-symbols-rounded.sf-sym {
       font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif !important;
       font-variation-settings: normal !important;
       font-feature-settings: normal !important;
@@ -460,7 +460,7 @@
       font-style: normal;
       line-height: 1;
     }
-    .material-symbols-outlined.sf-sym[data-mi="more_vert"] { rotate: 90deg; }
+    .material-symbols-rounded.sf-sym[data-mi="more_vert"] { rotate: 90deg; }
 
     @media screen {
       /* ================= Dark mode (ghi đè các class Tailwind bản sáng) ================= */
@@ -974,7 +974,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       html.ui-material:root .subject-card[data-tone]:hover { border-radius: var(--m3-shape-xl); filter: brightness(.96); box-shadow: none; }
       html.ui-material:root .subject-card[data-tone]:active { border-radius: var(--m3-shape-sm); transform: none; }
       html.ui-material:root .subject-card[data-tone] :is(span, div):not(.alert-blink-icon) { color: var(--tone-fg); }
-      html.ui-material:root .subject-card[data-tone] span.material-symbols-outlined:not(.alert-blink-icon) { color: var(--tone-ac); }
+      html.ui-material:root .subject-card[data-tone] span.material-symbols-rounded:not(.alert-blink-icon) { color: var(--tone-ac); }
       html.ui-material:root .subject-card[data-tone] > div:last-child:not(:first-child),
       html.ui-material:root .subject-card[data-tone] .w-9 { background: color-mix(in srgb, var(--md-sys-color-surface) 60%, transparent); box-shadow: none; border-radius: 9999px; }
 
@@ -1116,7 +1116,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
 
       html:root .subject-card[data-tone] { background: var(--tone-bg) !important; border: 0 !important; border-radius: 14px !important; padding: 0 2px !important; box-shadow: none !important; }
       html:root .subject-card[data-tone] :is(span, div):not(.alert-blink-icon) { color: var(--tone-fg) !important; }
-      html:root .subject-card[data-tone] span.material-symbols-outlined:not(.alert-blink-icon) { color: var(--tone-ac) !important; font-size: var(--pf-icon, 14px) !important; }
+      html:root .subject-card[data-tone] span.material-symbols-rounded:not(.alert-blink-icon) { color: var(--tone-ac) !important; font-size: var(--pf-icon, 14px) !important; }
       html:root .subject-card[data-tone] .font-bold { font-size: var(--pf-name, 11px) !important; line-height: 1.15 !important; font-weight: 750 !important; }
       html:root .subject-card[data-tone] .teacher-name { font-size: var(--pf-teacher, 9px) !important; line-height: 1.1 !important; opacity: .85; }
 
@@ -1125,7 +1125,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
     }
     /* M3 Expressive: chữ bo tròn (trục ROND của Google Sans Flex), áp cho toàn bộ chữ gồm tên tiết, tên môn, tên GV. Icon có font-variation-settings riêng nên không bị ảnh hưởng. */
     html:root body { font-variation-settings: 'ROND' 100; }
-    html:root :is(h1, h2, h3, th, td, button, .subject-card, .subject-card *, .day-tab, .ap-opt, .ap-row):not(.material-symbols-outlined) { font-variation-settings: 'ROND' 100; }
+    html:root :is(h1, h2, h3, th, td, button, .subject-card, .subject-card *, .day-tab, .ap-opt, .ap-row):not(.material-symbols-rounded) { font-variation-settings: 'ROND' 100; }
   </style>
 </head>
 <body class="min-h-screen w-full flex flex-col justify-between p-3 md:p-6 pb-24 md:pb-6 bg-slate-50 text-slate-800">
@@ -1166,7 +1166,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
             <!-- Location Choice Prompt (No Close Button) -->
             <div id="pc-bubble-location-prompt" class="hidden">
               <div class="text-[11px] font-bold text-slate-200 mb-2 flex items-center gap-1.5">
-                <span class="material-symbols-outlined text-sm text-teal-400">location_on</span>
+                <span class="material-symbols-rounded text-sm text-teal-400">location_on</span>
                 Bạn muốn dùng vị trí nào để xem thời tiết?
               </div>
               <div class="flex items-center gap-2 mt-2.5">
@@ -1182,11 +1182,11 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
             <!-- Weather Notice Content (With Close Button) -->
             <div id="pc-bubble-notice-content" class="hidden flex items-start justify-between gap-2 relative z-10">
               <div class="flex items-start gap-1.5 leading-snug text-amber-300 font-medium text-[11px]">
-                <span class="material-symbols-outlined text-base shrink-0 mt-0.5">info</span>
+                <span class="material-symbols-rounded text-base shrink-0 mt-0.5">info</span>
                 <span id="pc-bubble-text"></span>
               </div>
               <button onclick="dismissWeatherNotice()" class="text-slate-400 hover:text-white p-0.5 shrink-0 cursor-pointer">
-                <span class="material-symbols-outlined text-sm">close</span>
+                <span class="material-symbols-rounded text-sm">close</span>
               </button>
             </div>
           </div>
@@ -1211,7 +1211,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
           </select>
           <button type="button" id="week-select-pc-btn" onclick="openWeekDialog()" class="expressive-btn flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200/80 transition-colors text-xs font-bold text-slate-800 py-2.5 pl-3 pr-2.5 rounded-2xl border border-slate-200 cursor-pointer">
             <span id="week-select-pc-label">Tuần</span>
-            <span class="material-symbols-outlined text-sm text-slate-500">unfold_more</span>
+            <span class="material-symbols-rounded text-sm text-slate-500">unfold_more</span>
           </button>
 
           <!-- PC Chat Bubble: Thông báo đã có TKB tuần sau (bong bóng riêng, khác với bong bóng thời tiết) -->
@@ -1219,11 +1219,11 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
             <div class="absolute -top-1.5 right-6 w-3 h-3 bg-slate-900 transform rotate-45 border-t border-l border-slate-700"></div>
             <div class="flex items-start justify-between gap-2 relative z-10">
               <div class="flex items-start gap-1.5 leading-snug text-teal-300 font-medium text-[11px]">
-                <span class="material-symbols-outlined text-base shrink-0 mt-0.5">event_available</span>
+                <span class="material-symbols-rounded text-base shrink-0 mt-0.5">event_available</span>
                 <span id="pc-week-bubble-text"></span>
               </div>
               <button onclick="dismissNextWeekNotice()" class="text-slate-400 hover:text-white p-0.5 shrink-0 cursor-pointer">
-                <span class="material-symbols-outlined text-sm">close</span>
+                <span class="material-symbols-rounded text-sm">close</span>
               </button>
             </div>
           </div>
@@ -1232,19 +1232,19 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
         <!-- Nút In PC -->
         <button id="print-btn" onclick="window.print()" class="expressive-btn relative overflow-hidden flex items-center gap-1.5 bg-teal-700 hover:bg-teal-800 text-white font-medium px-4 py-2.5 rounded-2xl shadow-sm cursor-pointer">
           <md-ripple></md-ripple>
-          <span class="material-symbols-outlined text-base">print</span>
+          <span class="material-symbols-rounded text-base">print</span>
           <span class="text-xs font-semibold">In A4</span>
         </button>
 
         <!-- Menu 3 chấm PC: My apps + Giao diện -->
         <div class="relative">
           <button type="button" id="pc-more-btn" aria-label="Tùy chọn" class="expressive-btn w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-700 cursor-pointer">
-            <span class="material-symbols-outlined">more_vert</span>
+            <span class="material-symbols-rounded">more_vert</span>
           </button>
           <div id="pc-more-menu" class="hidden no-print absolute right-0 top-full mt-2 bg-white border border-slate-200 shadow-xl rounded-2xl p-3 z-50 w-64 flex-col gap-2">
             <div class="text-[11px] font-bold text-slate-400 px-1">TÙY CHỌN</div>
             <button onclick="openAppsDialog()" class="w-full flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2 px-3 rounded-xl border border-slate-200 cursor-pointer">
-              <span class="material-symbols-outlined text-sm text-teal-600">apps</span> My apps
+              <span class="material-symbols-rounded text-sm text-teal-600">apps</span> My apps
             </button>
             <div class="h-px bg-slate-200 my-0.5"></div>
             <div data-app-picker class="flex flex-col gap-1.5"></div>
@@ -1255,7 +1255,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       <!-- Action Mobile (Nút More) -->
       <div class="no-print flex md:hidden items-center gap-2">
         <button id="more-menu-btn" class="expressive-btn w-10 h-10 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700">
-          <span class="material-symbols-outlined">more_vert</span>
+          <span class="material-symbols-rounded">more_vert</span>
         </button>
       </div>
 
@@ -1263,7 +1263,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       <div id="more-menu" class="hidden no-print absolute right-4 top-16 bg-white border border-slate-200 shadow-xl rounded-2xl p-3 z-50 w-60 flex-col gap-2">
         <div class="text-[11px] font-bold text-slate-400 px-1">TÙY CHỌN</div>
         <button onclick="openAppsDialog()" class="w-full flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2 px-3 rounded-xl border border-slate-200">
-          <span class="material-symbols-outlined text-sm text-teal-600">apps</span> My apps
+          <span class="material-symbols-rounded text-sm text-teal-600">apps</span> My apps
         </button>
         <div>
           <label class="text-xs font-bold text-slate-600 block mb-1">Chọn tuần:</label>
@@ -1272,13 +1272,13 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
           </select>
           <button type="button" id="week-select-mobile-btn" onclick="openWeekDialog()" class="expressive-btn w-full flex items-center justify-between gap-1.5 bg-slate-100 text-slate-800 text-xs font-bold py-2 px-2.5 rounded-xl border border-slate-200 cursor-pointer">
             <span id="week-select-mobile-label">Tuần</span>
-            <span class="material-symbols-outlined text-sm text-slate-500">unfold_more</span>
+            <span class="material-symbols-rounded text-sm text-slate-500">unfold_more</span>
           </button>
         </div>
         <div class="h-px bg-slate-200"></div>
         <div data-app-picker class="flex flex-col gap-1.5"></div>
         <button id="print-btn-mobile" onclick="window.print()" class="expressive-btn w-full flex items-center gap-2 bg-teal-700 text-white text-xs font-bold py-2 px-3 rounded-xl mt-1">
-          <span class="material-symbols-outlined text-sm">print</span> In Thời Khóa Biểu
+          <span class="material-symbols-rounded text-sm">print</span> In Thời Khóa Biểu
         </button>
       </div>
     </header>
@@ -1330,7 +1330,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       <!-- No Data Placeholder -->
       <div id="no-data-msg" class="hidden flex-col items-center justify-center p-8 text-center my-auto">
         <div class="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mb-3 text-slate-400">
-          <span class="material-symbols-outlined text-3xl">folder_off</span>
+          <span class="material-symbols-rounded text-3xl">folder_off</span>
         </div>
         <p class="text-sm md:text-base font-bold text-slate-700 max-w-md">
           Chưa có dữ liệu ở đây, vui lòng kiểm tra lại sau hoặc liên hệ với quản trị viên trang web hoặc nhà trường
@@ -1358,7 +1358,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       <div class="p-4 md:p-5 bg-slate-900 text-white flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div id="dialog-icon-wrapper" class="w-10 h-10 rounded-2xl bg-teal-500/20 text-teal-300 flex items-center justify-center">
-            <span id="dialog-icon" class="material-symbols-outlined text-2xl">school</span>
+            <span id="dialog-icon" class="material-symbols-rounded text-2xl">school</span>
           </div>
           <div>
             <h2 id="dialog-title" class="font-bold text-lg md:text-xl leading-tight">Tên Tiết Học</h2>
@@ -1366,7 +1366,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
           </div>
         </div>
         <button id="dialog-close-btn" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:bg-slate-700">
-          <span class="material-symbols-outlined text-lg">close</span>
+          <span class="material-symbols-rounded text-lg">close</span>
         </button>
       </div>
 
@@ -1375,7 +1375,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
         
         <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200/60">
           <div class="w-8 h-8 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center">
-            <span class="material-symbols-outlined text-lg">person</span>
+            <span class="material-symbols-rounded text-lg">person</span>
           </div>
           <div>
             <div class="text-[10px] font-bold text-slate-400 uppercase">Giáo viên giảng dạy</div>
@@ -1385,7 +1385,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
 
         <div id="dialog-alert-box" class="hidden">
           <div class="alert-blink-icon text-[11px] font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1 w-fit">
-            <span class="material-symbols-outlined text-sm">warning</span>
+            <span class="material-symbols-rounded text-sm">warning</span>
             <span>Lưu ý:</span>
           </div>
           <div id="dialog-alert-text" class="text-xs text-red-700 bg-red-50 p-3.5 rounded-2xl border border-red-200/60 leading-relaxed"></div>
@@ -1397,7 +1397,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
 
         <div>
           <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 flex items-center gap-1">
-            <span class="material-symbols-outlined text-sm">description</span> Mô tả môn học
+            <span class="material-symbols-rounded text-sm">description</span> Mô tả môn học
           </div>
           <div id="dialog-description" class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/60 leading-relaxed min-h-[80px]">
             Đang tải dữ liệu...
@@ -1406,7 +1406,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
 
         <div>
           <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 flex items-center gap-1">
-            <span class="material-symbols-outlined text-sm">tag</span> Từ khóa
+            <span class="material-symbols-rounded text-sm">tag</span> Từ khóa
           </div>
           <div id="dialog-keywords" class="flex flex-wrap gap-1.5"></div>
         </div>
@@ -1431,7 +1431,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       <div class="p-4 md:p-5 bg-slate-900 text-white flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-2xl bg-teal-500/20 text-teal-300 flex items-center justify-center">
-            <span class="material-symbols-outlined text-2xl">apps</span>
+            <span class="material-symbols-rounded text-2xl">apps</span>
           </div>
           <div>
             <h2 class="font-bold text-lg md:text-xl leading-tight">My Apps</h2>
@@ -1439,7 +1439,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
           </div>
         </div>
         <button id="apps-close-btn" onclick="closeAppsDialog()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:bg-slate-700">
-          <span class="material-symbols-outlined text-lg">close</span>
+          <span class="material-symbols-rounded text-lg">close</span>
         </button>
       </div>
 
@@ -1468,12 +1468,12 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
       <div class="p-4 md:p-5 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center">
-            <span class="material-symbols-outlined">event_available</span>
+            <span class="material-symbols-rounded">event_available</span>
           </div>
           <h2 class="font-bold text-lg md:text-xl text-slate-900">Chọn tuần</h2>
         </div>
         <button type="button" onclick="closeWeekDialog()" aria-label="Đóng" class="expressive-btn w-9 h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center cursor-pointer">
-          <span class="material-symbols-outlined text-lg">close</span>
+          <span class="material-symbols-rounded text-lg">close</span>
         </button>
       </div>
       <div id="week-glass-list" class="flex-1 overflow-y-auto p-4 pt-1 grid grid-cols-2 md:grid-cols-4 gap-2 content-start"></div>
@@ -1493,7 +1493,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
     <div id="mobile-weather-notice" class="grid-notice">
       <div class="grid-notice-inner bg-amber-500/10 border-b border-slate-800 p-2.5 px-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 text-xs text-amber-300 font-medium leading-tight flex-1">
-          <span class="material-symbols-outlined text-base shrink-0">info</span>
+          <span class="material-symbols-rounded text-base shrink-0">info</span>
           <span id="mobile-notice-text"></span>
         </div>
         <button onclick="dismissWeatherNotice()" class="expressive-btn bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold px-2.5 py-1 rounded-xl text-[10px] shrink-0 cursor-pointer">
@@ -1516,24 +1516,24 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
     <div id="mobile-location-panel" class="w-full bg-slate-900 text-white rounded-t-3xl p-5 border-t border-slate-700 shadow-2xl">
       <div class="w-12 h-1 bg-slate-700 rounded-full mx-auto mb-4"></div>
       <h3 class="text-sm font-bold text-slate-100 mb-1 flex items-center gap-2">
-        <span class="material-symbols-outlined text-teal-400 text-lg">location_on</span>
+        <span class="material-symbols-rounded text-teal-400 text-lg">location_on</span>
         Vị trí thời tiết
       </h3>
       <p class="text-xs text-slate-300 mb-4 font-medium">Bạn muốn dùng vị trí nào để xem thời tiết?</p>
       <div class="flex flex-col gap-2.5">
         <button onclick="chooseWeatherLocation('school')" class="expressive-btn w-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs py-3 px-4 rounded-2xl flex items-center justify-between border border-teal-600/50 shadow-sm cursor-pointer">
           <span class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-base">school</span>
+            <span class="material-symbols-rounded text-base">school</span>
             Vị trí trường
           </span>
-          <span class="material-symbols-outlined text-sm text-teal-200">chevron_right</span>
+          <span class="material-symbols-rounded text-sm text-teal-200">chevron_right</span>
         </button>
         <button onclick="chooseWeatherLocation('user')" class="expressive-btn w-full bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs py-3 px-4 rounded-2xl flex items-center justify-between border border-slate-700 cursor-pointer">
           <span class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-base text-teal-400">my_location</span>
+            <span class="material-symbols-rounded text-base text-teal-400">my_location</span>
             Vị trí của bạn
           </span>
-          <span class="material-symbols-outlined text-sm text-slate-400">chevron_right</span>
+          <span class="material-symbols-rounded text-sm text-slate-400">chevron_right</span>
         </button>
       </div>
     </div>
@@ -1805,7 +1805,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
         let html = `
           <tr class="bg-teal-50/80 border-y border-teal-100">
             <td colspan="7" class="py-1.5 px-4 text-left font-bold text-teal-900 text-[11px] tracking-wider uppercase">
-              <span class="material-symbols-outlined text-teal-700 text-sm align-middle mr-1">${icon}</span>
+              <span class="material-symbols-rounded text-teal-700 text-sm align-middle mr-1">${icon}</span>
               ${title}
             </td>
           </tr>
@@ -1825,7 +1825,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
                 <td class="p-1">
                   <div data-tone="${style.bg.split('-')[1]}" onclick="openSubjectDialog('${escAttr(cell.sub)}', '${escAttr(cell.teacher || '')}', '${day}', ${idx + 1}, ${isChieu}, '${escAttr(cell.alert || '')}')" 
                        class="subject-card cursor-pointer p-2 rounded-xl ${style.bg} border ${style.border} flex flex-col items-center hover:shadow-md transition-all ${cellClass}">
-                    <span class="material-symbols-outlined ${iconClass} text-base mb-0.5">${style.icon}</span>
+                    <span class="material-symbols-rounded ${iconClass} text-base mb-0.5">${style.icon}</span>
                     <span class="font-bold ${style.text} text-xs">${cell.sub}</span>
                     <span class="teacher-name text-[10px] font-semibold ${style.teacherText}">${cell.teacher || ''}</span>
                   </div>
@@ -1868,7 +1868,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
                    class="subject-card active:scale-95 transition-transform p-3 rounded-2xl ${style.bg} border ${style.border} flex items-center justify-between shadow-sm cursor-pointer ${cellClass}">
                 <div class="flex items-center gap-3">
                   <div class="w-9 h-9 rounded-xl bg-white/80 flex items-center justify-center shadow-xs">
-                    <span class="material-symbols-outlined ${iconClass} text-xl">${style.icon}</span>
+                    <span class="material-symbols-rounded ${iconClass} text-xl">${style.icon}</span>
                   </div>
                   <div>
                     <div class="font-bold ${style.text} text-sm">${cell.sub}</div>
@@ -3421,7 +3421,7 @@ html.dark .bg-amber-50\/80{background-color:rgba(69,26,3,0.8)}
           },
           testIcon() {
             if (!requireDevMode()) return;
-            const icon = document.querySelector('.subject-card .material-symbols-outlined');
+            const icon = document.querySelector('.subject-card .material-symbols-rounded');
             if (!icon) {
               console.log('%c⚠️ Không tìm thấy ô môn học nào đang hiển thị.', 'color:#f59e0b;');
               return;
