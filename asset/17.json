@@ -1,0 +1,63 @@
+{
+  "dateRange": "28/12/2026 - 03/01/2027",
+  "sang": [
+    {
+      "t2": { "sub": "HĐTN,HN", "teacher": "TÙNG" },
+      "t3": { "sub": "ANH", "teacher": "TÍNH" },
+      "t4": { "sub": "SỬ", "teacher": "Đ.HƯƠNG" },
+      "t5": { "sub": "VĂN", "teacher": "LẬP" },
+      "t6": null,
+      "t7": null
+    },
+    {
+      "t2": { "sub": "SINH", "teacher": "L.HƯƠNG" },
+      "t3": { "sub": "TOÁN", "teacher": "PHƯƠNG.T" },
+      "t4": { "sub": "SINH", "teacher": "L.HƯƠNG" },
+      "t5": { "sub": "VĂN", "teacher": "LẬP" },
+      "t6": null,
+      "t7": null
+    },
+    {
+      "t2": { "sub": "GDKT&PL", "teacher": "T.HƯƠNG" },
+      "t3": { "sub": "VĂN", "teacher": "LẬP" },
+      "t4": { "sub": "SINH", "teacher": "L.HƯƠNG" },
+      "t5": { "sub": "TOÁN", "teacher": "PHƯƠNG.T" },
+      "t6": null,
+      "t7": null
+    },
+    {
+      "t2": { "sub": "VĂN", "teacher": "LẬP" },
+      "t3": { "sub": "GDTC", "teacher": "THANH" },
+      "t4": { "sub": "GDTC", "teacher": "THANH" },
+      "t5": { "sub": "ANH", "teacher": "TÍNH" },
+      "t6": null,
+      "t7": null
+    },
+    {
+      "t2": { "sub": "ĐỊA", "teacher": "HIỀN.Đ" },
+      "t3": { "sub": "GDKT&PL", "teacher": "T.HƯƠNG" },
+      "t4": { "sub": "GD QUỐC PHÒNG", "teacher": "HÙNG" },
+      "t5": { "sub": "SINH", "teacher": "L.HƯƠNG" },
+      "t6": null,
+      "t7": null
+    }
+  ],
+  "chieu": [
+    {
+      "t2": { "sub": "GDĐP", "teacher": "T.HƯƠNG" },
+      "t3": { "sub": "HĐTN 2", "teacher": "L.HƯƠNG" },
+      "t4": null,
+      "t5": null,
+      "t6": null,
+      "t7": null
+    },
+    {
+      "t2": { "sub": "ĐỊA", "teacher": "HIỀN.Đ" },
+      "t3": { "sub": "HĐTN 3", "teacher": "LỮ" },
+      "t4": null,
+      "t5": null,
+      "t6": null,
+      "t7": null
+    }
+  ]
+}
